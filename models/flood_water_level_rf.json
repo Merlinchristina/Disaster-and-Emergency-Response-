@@ -1,0 +1,136 @@
+{
+  "model_name": "RandomForestRegressor",
+  "model_version": 1,
+  "scikit_learn_version": "1.9.1",
+  "target": "target_water_level_1h_ahead_m",
+  "target_unit": "m",
+  "forecast_horizon_hours": 1,
+  "raw_features": [
+    "water_level_at_prediction_m",
+    "water_level_lag_1h_m",
+    "water_level_lag_3h_m",
+    "water_level_lag_6h_m",
+    "water_level_lag_12h_m",
+    "water_level_lag_24h_m",
+    "water_level_mean_previous_3h_m",
+    "water_level_mean_previous_6h_m",
+    "water_level_mean_previous_24h_m",
+    "hour_of_day",
+    "month",
+    "station_id"
+  ],
+  "numeric_features": [
+    "water_level_at_prediction_m",
+    "water_level_lag_1h_m",
+    "water_level_lag_3h_m",
+    "water_level_lag_6h_m",
+    "water_level_lag_12h_m",
+    "water_level_lag_24h_m",
+    "water_level_mean_previous_3h_m",
+    "water_level_mean_previous_6h_m",
+    "water_level_mean_previous_24h_m",
+    "hour_of_day",
+    "month"
+  ],
+  "categorical_features": [
+    "station_id"
+  ],
+  "stations": [
+    "tamil nadu sw gw|33|568|nandambakkam checkdam",
+    "tamil nadu sw gw|33|570|virudhachalam anicut",
+    "tamil nadu sw gw|33|583|kamuthi bridge",
+    "tamil nadu sw gw|33|585|parthibanur regulator"
+  ],
+  "sample_count": 50345,
+  "split_rows": {
+    "train": 31561,
+    "validation": 10220,
+    "test": 8564
+  },
+  "split_feature_timestamp_ranges": {
+    "train": {
+      "start": "2022-01-02 04:00:00",
+      "end": "2025-09-14 03:00:00"
+    },
+    "validation": {
+      "start": "2025-09-14 04:00:00",
+      "end": "2026-03-25 09:00:00"
+    },
+    "test": {
+      "start": "2026-03-25 10:00:00",
+      "end": "2026-10-11 22:00:00"
+    }
+  },
+  "selected_parameters": {
+    "n_estimators": 100,
+    "max_depth": 16,
+    "min_samples_leaf": 3
+  },
+  "validation_candidates": [
+    {
+      "parameters": {
+        "n_estimators": 60,
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "mae": 0.33215176260208357,
+      "rmse": 1.3698143257017739,
+      "r2": 0.9855324909589206
+    },
+    {
+      "parameters": {
+        "n_estimators": 80,
+        "max_depth": 24,
+        "min_samples_leaf": 2
+      },
+      "mae": 0.2973509539797041,
+      "rmse": 1.3427720420004141,
+      "r2": 0.9860980751924029
+    },
+    {
+      "parameters": {
+        "n_estimators": 100,
+        "max_depth": 16,
+        "min_samples_leaf": 3
+      },
+      "mae": 0.29309332942378813,
+      "rmse": 1.3285436919537148,
+      "r2": 0.986391130855432
+    }
+  ],
+  "validation_selected_model_metrics": {
+    "mae": 0.29309332942378796,
+    "rmse": 1.3285436919537148,
+    "r2": 0.986391130855432
+  },
+  "test_metrics": {
+    "persistence_baseline": {
+      "mae": 0.1301168846333489,
+      "rmse": 1.4741010505286083,
+      "r2": 0.9934905465461235
+    },
+    "random_forest": {
+      "mae": 0.4346323467608483,
+      "rmse": 1.8019251497713467,
+      "r2": 0.9902733450832736
+    }
+  },
+  "source_time_range": {
+    "start": "2021-12-15 17:00:00",
+    "end": "2026-10-11 23:00:00"
+  },
+  "latest_station_observation": {
+    "tamil nadu sw gw|33|568|nandambakkam checkdam": "2026-10-09 10:00:00",
+    "tamil nadu sw gw|33|570|virudhachalam anicut": "2026-10-11 23:00:00",
+    "tamil nadu sw gw|33|583|kamuthi bridge": "2026-10-09 10:00:00",
+    "tamil nadu sw gw|33|585|parthibanur regulator": "2026-10-11 23:00:00"
+  },
+  "artifact_sha256": "d14cf7f8544f8423443cd89ef992338416381015bd592484bbb27552d1124569",
+  "artifact_file": "flood_water_level_rf.joblib",
+  "processed_dataset": "data\\processed\\river_level_one_hour_ahead.csv",
+  "training_checks": {
+    "summary": "All source timestamps parsed; station/timestamp duplicates rejected; all retained features precede the target by exactly one hour; global train/validation/test feature-time ranges are non-overlapping; no data shuffling.",
+    "rainfall_used": false,
+    "imputation_used": false
+  }
+}
